@@ -27,19 +27,22 @@ export const Game = () => {
   const resolvePair = (first: CardModel, second: CardModel) => {
     const isMatch = first.color === second.color;
 
-    window.setTimeout(() => {
-      setCards((prevCards) =>
-        prevCards.map((card) => {
-          if (card.id !== first.id && card.id !== second.id) {
-            return card;
-          }
-          return { ...card, isMatched: isMatch, isFaceUp: false };
-        }),
-      );
-      setScore((score) => score + (isMatch ? 1 : -1));
-      setSelectedIds([]);
-      setLockedPair(false);
-    }, isMatch ? MATCH_DELAY_MS : MISMATCH_DELAY_MS);
+    window.setTimeout(
+      () => {
+        setCards((prevCards) =>
+          prevCards.map((card) => {
+            if (card.id !== first.id && card.id !== second.id) {
+              return card;
+            }
+            return { ...card, isMatched: isMatch, isFaceUp: false };
+          }),
+        );
+        setScore((score) => score + (isMatch ? 1 : -1));
+        setSelectedIds([]);
+        setLockedPair(false);
+      },
+      isMatch ? MATCH_DELAY_MS : MISMATCH_DELAY_MS,
+    );
   };
 
   const clickCard = (id: string) => {
