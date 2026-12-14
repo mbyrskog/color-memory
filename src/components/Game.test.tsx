@@ -14,7 +14,6 @@ const MISMATCH_DELAY_MS = 1000;
 const setup = () => {
   const { container } = render(<Game />);
   const info = container.querySelector(".info") as HTMLElement;
-  // Buttons are rendered in deck order, so index === fixture id.
   const cards = () => screen.getAllByRole("button", { name: /card/i });
   const newGameButton = () => screen.getByRole("button", { name: "New game" });
   return { info, cards, newGameButton };
@@ -137,7 +136,6 @@ describe("Game", () => {
   it("shows a game over message when all pairs are found", () => {
     const { cards } = setup();
 
-    // One miss first, then all 8 pairs: final score 8 - 1 = 7.
     fireEvent.click(cards()[1]);
     fireEvent.click(cards()[2]);
     wait(MISMATCH_DELAY_MS);
