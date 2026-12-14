@@ -19,8 +19,15 @@ export const Card = ({ card, disabled, isSelected, onClick }: Props) => {
     .filter(Boolean)
     .join(" ");
 
+  const label = card.isMatched
+    ? "Matched card"
+    : faceUp
+      ? `${card.color} card`
+      : "Face-down card";
+
   return (
     <button
+      aria-label={label}
       className={className}
       disabled={disabled || card.isMatched}
       onClick={() => onClick(card.id)}

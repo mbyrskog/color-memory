@@ -9,6 +9,7 @@ The objective is to find all matching color pairs while minimizing mistakes.
 - TypeScript
 - Vite
 - Functional components + hooks
+- Vitest + React Testing Library
 
 ## 🎮 Features
 
@@ -19,5 +20,10 @@ The objective is to find all matching color pairs while minimizing mistakes.
 
 ## 🛠 Run locally
 
-- npm install
-- npm run start
+- `npm install`
+- `npm run start`
+
+## 🧪 Tests
+
+- `npm test` run once
+- `npm run test:watch` watch mode
